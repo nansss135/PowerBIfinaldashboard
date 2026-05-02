@@ -1,0 +1,93 @@
+Power BI Dashboard – DAX Formulas Notes
+Student KPIs
+1. Total Students
+Total Students =
+DISTINCTCOUNT('Students - Students'[StudentID])
+Score KPIs
+2. Total Score
+Total Score =
+SUM('Scores - Scores'[Score])
+3. Average Score
+Average Score =
+AVERAGE('Scores - Scores'[Score])
+4. Percentage
+Percentage =
+DIVIDE(
+SUM('Scores - Scores'[Score]),
+SUM('Scores - Scores'[MaxScore])
+) * 100
+5. Highest Score
+Highest Score =
+MAX('Scores - Scores'[Score])
+1
+6. Lowest Score
+Lowest Score =
+MIN('Scores - Scores'[Score])
+7. Total Exams
+Total Exams =
+DISTINCTCOUNT('Scores - Scores'[ExamType])
+Pass / Fail KPIs
+8. Pass Count
+Pass Count =
+CALCULATE(
+COUNT('Scores - Scores'[Score]),
+'Scores - Scores'[Score] >= 40
+)
+9. Fail Count
+Fail Count =
+CALCULATE(
+COUNT('Scores - Scores'[Score]),
+'Scores - Scores'[Score] < 40
+)
+10. Pass Percentage
+Pass Percentage =
+DIVIDE(
+[Pass Count],
+COUNT('Scores - Scores'[Score])
+) * 100
+2
+Attendance KPIs
+11. Total Days
+Total Days =
+COUNT('Attendance - Attendance'[Date])
+12. Present Days
+Present Days =
+CALCULATE(
+COUNT('Attendance - Attendance'[Date]),
+'Attendance - Attendance'[Status] = "Present"
+)
+13. Attendance Percentage
+Attendance Percentage =
+DIVIDE(
+[Present Days],
+[Total Days]
+) * 100
+Behavior KPIs
+14. Behavior Count
+Behavior Count =
+COUNT('Behavior - Behavior'[BehaviorType])
+15. Disruptive Count
+Disruptive Count =
+CALCULATE(
+COUNT('Behavior - Behavior'[BehaviorType]),
+'Behavior - Behavior'[BehaviorType] = "Disruptive"
+)
+3
+Advanced KPI
+16. Top Performer Score
+Top Performer Score =
+MAX('Scores - Scores'[Score])
+Visuals Used in Dashboard
+Visual
+KPI Cards
+DAX Used
+Average Score, Attendance %, Total Students
+Bar Chart
+Average Score
+Line Chart
+Average Score
+Scatter Plot
+Attendance Percentage, Average Score
+Donut Chart Behavior Count / Total Students
+Pass vs Fail
+Pass Count, Fail Count
